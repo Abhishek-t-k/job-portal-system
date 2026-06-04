@@ -1,0 +1,85 @@
+/* Ensure proper z-index stacking context */
+* {
+  box-sizing: border-box;
+}
+
+/* Navbar styles */
+nav {
+  position: relative;
+  z-index: 30;
+}
+
+/* Sidebar styles */
+aside, .fixed.top-0.left-0.h-full {
+  z-index: 50;
+}
+
+/* Main content area */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Modal backdrop */
+.fixed.inset-0.bg-black.bg-opacity-50 {
+  z-index: 40;
+}
+
+/* Modal content */
+.fixed.inset-0.z-50 {
+  z-index: 50;
+}
+
+/* Ensure navbar is always clickable */
+nav .relative {
+  z-index: 31;
+}
+
+/* Mobile menu overlay */
+.md\:hidden.fixed.inset-0 {
+  z-index: 40;
+}
+
+/* Prevent body scroll when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Ensure proper stacking on mobile */
+@media (max-width: 768px) {
+  nav {
+    z-index: 35;
+  }
+  
+  .fixed.top-0.left-0.h-full {
+    z-index: 50;
+  }
+  
+  .fixed.inset-0.bg-black.bg-opacity-50 {
+    z-index: 40;
+  }
+}
+
+/* Sidebar transition fix */
+.transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Ensure sidebar has white background */
+.bg-white {
+  background-color: #ffffff;
+}
+
+/* Fix for mobile viewport */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  height: 100%;
+}
